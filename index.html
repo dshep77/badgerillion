@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badgerillion: the Wisconsin trivia game where rare answers win</title>
+<meta name="description" content="Seven prompts about Wisconsin, 25 seconds each. Any right answer counts, but the answer everyone gives is worth the least. How deep can you go?">
+<meta name="theme-color" content="#C5050C">
+<meta property="og:title" content="Badgerillion">
+<meta property="og:description" content="A Wisconsin trivia game where the rarest right answer wins.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%A1%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF7F5;--ink:#1E252B;--mut:#5E6A73;--line:#E2DAD5;--red:#C5050C;--field:#fff;--t0:#F2B705;--t1:#E8751A;--t2:#2E8B57;--t3:#2A6FDB;--t4:#8E44AD;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181B;--ink:#F1ECE8;--mut:#9AA6AE;--line:#2B343A;--red:#FF5A61;--field:#1C2226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181B;--ink:#F1ECE8;--mut:#9AA6AE;--line:#2B343A;--red:#FF5A61;--field:#1C2226;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Archivo,system-ui,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,13vw,72px);color:var(--red);letter-spacing:-.02em}
+h2{font-size:clamp(28px,7.5vw,38px);margin:14px 0 22px}
+p{margin:0 0 14px}.mut{color:var(--mut);font-size:15px}
+button{font:600 17px Archivo,system-ui,sans-serif;background:var(--red);color:#fff;border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--t3);outline-offset:2px}
+.hide{display:none}.top{align-items:center}.top button{padding:6px 12px;font-size:14px}details{margin-top:8px;padding-right:12px;font-size:15px}summary{cursor:pointer;color:var(--red);font-weight:600}.al{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid var(--line)}.packs{display:flex;flex-wrap:wrap;gap:10px}.packs button{font-size:15px;padding:10px 14px}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--red)}
+.row{display:flex;gap:10px}
+input{flex:1;min-width:0;font:400 19px Archivo,system-ui,sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+.res{margin-top:22px;padding:14px 16px;border-left:8px solid var(--c,var(--line));background:var(--field);border-radius:0 6px 6px 0}
+.res b{font-size:22px}
+.res .go{margin-top:12px}
+ul{list-style:none;padding:0;margin:18px 0}
+li{padding:10px 0 10px 14px;border-left:6px solid var(--c);margin-bottom:8px;background:var(--field)}
+li small{display:block;color:var(--mut)}
+.big{font:400 clamp(56px,18vw,96px)/1 "Archivo Black",Impact,sans-serif;color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:0 0 22px}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px}
+
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.site div{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:400 24px "Archivo Black",Impact,sans-serif;color:var(--red);text-decoration:none;letter-spacing:-.02em}
+.site nav{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:flex-end}
+.site nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.site nav a:hover{color:var(--red)}
+a:focus-visible{outline:3px solid var(--t3);outline-offset:2px}
+.eyebrow{font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+#site{max-width:960px;margin:0 auto;padding:8px 20px 24px}
+#site section{padding:44px 0;border-top:1px solid var(--line)}
+#site h2{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:18px}
+.card h3{margin:0 0 6px;font:600 19px Archivo,system-ui,sans-serif}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.num{font:400 34px "Archivo Black",Impact,sans-serif;color:var(--red);line-height:1;margin-bottom:8px}
+.tier{border-top:8px solid var(--c)}
+.tier .num{color:var(--ink)}
+#site details{border-top:1px solid var(--line);padding:14px 0;margin:0;font-size:17px}
+#site details p{margin:10px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer div{max-width:960px;margin:0 auto;padding:28px 20px 48px;color:var(--mut);font-size:14px}
+footer b{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;color:var(--red);font-size:18px}
+footer p{margin:8px 0 0}
+@media(max-width:520px){.site div{flex-direction:column;align-items:flex-start;gap:6px}.site nav{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="site"><div><a class="logo" href="#play">Badgerillion</a><nav aria-label="Main"><a href="#play">Play</a><a href="#how">How it works</a><a href="#tiers">Scoring</a><a href="#faq">FAQ</a></nav></div></header>
+<noscript><p style="padding:20px;text-align:center">Badgerillion needs JavaScript to run. Turn it on and reload.</p></noscript>
+<main id="play">
+<section id="s0">
+<p class="eyebrow">The Wisconsin trivia game</p>
+<h1>Badgerillion</h1>
+<p style="margin-top:18px">Seven prompts about Wisconsin. You get 25 seconds for each one.</p>
+<p>Find a listed right answer, but the answer everyone gives is worth the least. Go deeper. If a guess doesn’t count, try another until the clock runs out. Each prompt has one answer worth 100.</p>
+<div class="key" style="--c:0">
+<span style="--c:var(--t0)">Everybody’s answer</span><span style="--c:var(--t1)">Familiar</span><span style="--c:var(--t2)">Deep cut</span><span style="--c:var(--t3)">Niche</span><span style="--c:var(--t4)">One in a Badgerillion</span>
+</div>
+<p class="mut">Pick a pack. Each dive has seven Wisconsin prompts, with a shuffled order for a fresh challenge.</p><div id="packs" class="packs"></div><p id="nosmp" class="mut hide" style="margin-top:14px">Answers are checked against the game’s built-in lists.</p>
+</section>
+
+<section id="s1" class="hide">
+<div class="top"><button id="hm" class="alt">Home</button><span id="n"></span><span id="sc"></span></div>
+<div class="bar"><i id="tb"></i></div>
+<h2 id="q"></h2>
+<div class="row"><input id="in" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your answer"><button id="ok">Lock in</button></div>
+<div id="res" class="res hide"><div id="rt"></div><p class="mut" id="rr" style="margin:6px 0 0"></p><button id="nx" class="go"></button></div>
+</section>
+
+<section id="s2" class="hide">
+<p class="mut" style="margin:0">Dive complete</p>
+<div class="big" id="tot"></div>
+<p class="mut" id="of"></p>
+<ul id="rc"></ul>
+<p class="mut">Scores use built-in answer lists, not a survey. Some correct answers may not yet be included.</p>
+<div class="row"><button id="sh">Copy result</button><button id="ag" class="alt">Dive again</button><button id="hm2" class="alt">Home</button></div>
+<p class="mut" id="cp" style="margin-top:12px"></p>
+</section>
+</main>
+<div id="site">
+<section id="how"><p class="eyebrow">How it works</p><h2>Name it. Then name something weirder.</h2>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Pick a pack</h3><p>Start with the UW–Madison classic, a Wisconsin mix, or themed packs for food, sports, Madison, and geography.</p></div>
+<div class="card"><div class="num">2</div><h3>Beat the clock</h3><p>Each dive has seven prompts with 25 seconds apiece. Keep guessing until you find a listed answer or time runs out.</p></div>
+<div class="card"><div class="num">3</div><h3>Go deep</h3><p>Listed answers score based on estimated rarity, up to 100 points. Some valid answers may not yet be on the list.</p></div>
+</div></section>
+<section id="tiers"><p class="eyebrow">Scoring</p><h2>Five levels of obscure</h2>
+<div class="grid">
+<div class="card tier" style="--c:var(--t0)"><div class="num">10</div><h3>Everybody’s answer</h3><p>What nearly every Wisconsinite says first.</p></div>
+<div class="card tier" style="--c:var(--t1)"><div class="num">25</div><h3>Familiar</h3><p>Easy to name, but not the first thing that comes to mind.</p></div>
+<div class="card tier" style="--c:var(--t2)"><div class="num">60</div><h3>Deep cut</h3><p>You know the place, the person or the thing for real.</p></div>
+<div class="card tier" style="--c:var(--t3)"><div class="num">85</div><h3>Niche</h3><p>Local knowledge that most people never use.</p></div>
+<div class="card tier" style="--c:var(--t4)"><div class="num">100</div><h3>One in a Badgerillion</h3><p>The single rarest answer for a prompt. Only one per prompt.</p></div>
+</div></section>
+<section id="faq"><p class="eyebrow">FAQ</p><h2>Questions</h2>
+<details><summary>How are answers scored?</summary><p>Answers are checked against built-in lists, with points based on estimated rarity. This version does not use live AI judging, so some valid answers may be missing.</p></details>
+<details><summary>Do I need an account?</summary><p>No. There is nothing to sign up for and nothing is saved. Your score lives on the page until you close it.</p></details>
+<details><summary>Why did my answer get no points?</summary><p>It may not be on the built-in list. Some misspellings and nicknames work, and you can keep guessing until time runs out.</p></details>
+<details><summary>Can I share my result?</summary><p>Yes. At the end of a dive, use Copy result to get a spoiler-free emoji grid of how rare each of your answers was.</p></details>
+<details><summary>Is this affiliated with the University of Wisconsin–Madison?</summary><p>No. Badgerillion is an independent fan project. University and team names are used only to describe the prompts.</p></details>
+</section>
+</div>
+<footer><div><b>Badgerillion</b><p>A trivia game for people who think they know Wisconsin. Made in Madison.</p><p>Independent fan project. Not affiliated with or endorsed by the University of Wisconsin–Madison, its athletic teams, or any other organization named in the game.</p></div></footer>
+<script>
+const strip=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9 ]/g,"").replace(/^the /,"").replace(/\b(hall|building|street|st|avenue|ave|road|rd|drive|dr|library|house|commons)\b/g,"").replace(/\s+/g,"");
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]};
+const PT=[10,25,60,85,100],snap=p=>p<=12?10:p<=35?25:p<=60?60:p<=80?85:100;
+const UW=[
+["Name a building on the UW–Madison campus","Memorial Union|5|union;Camp Randall|5|camp randall stadium,stadium;Kohl Center|5|kohl;Bascom Hall|8;Memorial Library|12|mem lib;Union South|14;Wisconsin Field House|20|field house;Van Hise|25;Helen C. White|28;Grainger|30|grainger hall;College Library|30;Red Gym|33|armory;Engineering Hall|34;Humanities|35|humanities building;Sterling Hall|36;Mosse Humanities|38;Birge|38|birge hall;Steenbock|40|steenbock library;Science Hall|42;Lathrop|44|lathrop hall;Education Building|46;Agricultural Hall|46|ag hall;Chamberlin|48|chamberlin hall;Wisconsin Institutes for Discovery|52|wid;Noland|70|noland hall;Nancy Nicholas|72|nancy nicholas hall;Microbial Sciences|80;Nielsen Tennis Stadium|85|nielsen;Levy Hall|60|levy"],
+["Name a UW–Madison residence hall","Witte|8|witte hall;Sellery|10|sellery hall;Ogg|20|ogg hall;Chadbourne|25|chadbourne hall;Dejope|30|dejope hall;Elizabeth Waters|35|waters;Tripp|35|tripp hall;Barnard|40|barnard hall;Adams|40|adams hall;Holt|45|holt commons;Slichter|45|slichter hall;Sullivan|50|sullivan hall;Kronshage|65|kronshage hall"],
+["Name a food or drink that screams Wisconsin","Cheese|2;Cheese Curds|3|curds,cheese curd,fried cheese curds;Bratwurst|4|brat,brats;Beer|5;Cheddar|6;Fish Fry|10;Butter Burger|12|butterburger;Frozen Custard|14|custard;Kringle|25;Cream Puff|26|cream puffs;Old Fashioned|28|brandy old fashioned;Spotted Cow|32;Beer Cheese Soup|34|beer cheese;Cranberries|40|cranberry;Colby|40|colby cheese;Muenster|45|muenster cheese;Sauerkraut|50;Door County Cherries|52|cherries,cherry;Limburger|60|limburger cheese;Brick Cheese|70;Booyah|72;Ginseng|90;Bubbler|60|bublr"],
+["Name a street in Madison","State Street|4;University Avenue|8|university ave;Capitol Square|10|square,the square;Regent Street|14|regent;Willy Street|16|willy,williamson;Park Street|18;Langdon Street|18|langdon;Frances Street|22|frances;Johnson Street|24|johnson;Mifflin Street|24|mifflin;Monroe Street|25|monroe;Lake Street|28;Dayton Street|30|dayton;Gorham Street|38|gorham;Atwood Avenue|38|atwood;Gilman Street|45|gilman;Randall Avenue|45|randall;Observatory Drive|48;Henry Street|55;Mills Street|55;Broom Street|60;Breese Terrace|70;Speedway Road|66;Midvale Boulevard|75|midvale"],
+["Name a place to hang out in Madison","Memorial Union Terrace|3|terrace,union terrace,the terrace;Capitol|6|state capitol,wisconsin state capitol;Picnic Point|6;Bascom Hill|7|the hill;Lake Mendota|8|mendota;Farmers’ Market|12|dane county farmers market,farmers market;Library Mall|14;Lake Monona|18|monona;Lakeshore Path|20;Arboretum|20|uw arboretum;Vilas Zoo|22|henry vilas zoo,zoo;Monona Terrace|26;Olbrich Gardens|30|olbrich botanical gardens,olbrich;Tenney Park|34|tenney;Lake Wingra|40|wingra;Observatory Hill|46;Warner Park|52|warner;Allen Centennial Garden|55|allen gardens;Hoyt Park|62|hoyt;Elver Park|75|elver;Governor Nelson State Park|80|governor nelson"],
+["Name a Badgers athlete, coach, or mascot","Bucky Badger|3|bucky;Jonathan Taylor|6;Frank Kaminsky|8|kaminsky;JJ Watt|9|j j watt,watt;Russell Wilson|14;Barry Alvarez|16|alvarez;Ron Dayne|18|dayne;Melvin Gordon|20;Bo Ryan|22;Montee Ball|26;Joe Thomas|32;Sam Dekker|32|dekker;Greg Gard|34|gard;Nigel Hayes|36|hayes;Paul Chryst|38|chryst;Bronson Koenig|42|koenig;Brad Davison|44|davison;Devin Harris|46;Hilary Knight|48;Alan Ameche|54|ameche;Josh Gasser|58|gasser;Ben Brust|62|brust;Jon Leuer|66|leuer;Emmett Bork|100|bork"],
+["Name a Wisconsin city or town (not Madison)","Milwaukee|4;Green Bay|5;Eau Claire|14;La Crosse|16;Appleton|20;Kenosha|24;Racine|24;Oshkosh|26;Wisconsin Dells|30|the dells,dells;Waukesha|30;Fitchburg|32;Sheboygan|34;Wausau|34;Middleton|38;Janesville|38;Sun Prairie|40;Stevens Point|40;Verona|44;Fond du Lac|44;Superior|50;Baraboo|54;Menomonie|56;Stoughton|58;Sturgeon Bay|60;Mineral Point|80;Spooner|92"]
+].map(([q,s])=>({q,a:s.split(";").map(x=>{const[n,p,al=""]=x.split("|");return{n,p:snap(+p),raw:+p,k:[n,...al.split(",")].filter(Boolean).map(strip)}})})).map(r=>{const t=r.a.filter(x=>x.p==100).sort((x,y)=>y.raw-x.raw);t.slice(1).forEach(x=>{x.p=85});return r});
+// Extra prompts have built-in answer lists so the game works on ordinary web hosting.
+const EXTRAS=[
+["Name a Wisconsin cheese","Cheddar|5;Colby|12;Swiss|15;Mozzarella|18;Monterey Jack|23;Muenster|28;Gouda|33;Pepper Jack|35;Brick|60|brick cheese;Limburger|75;Juustoleipa|100|bread cheese,juusto"],
+["Name a Wisconsin brewery","Miller|5|miller brewing;Leinenkugel|9|leinenkugels;New Glarus Brewing|12|new glarus,spotted cow;Lakefront Brewery|25|lakefront;Capital Brewery|28;Central Waters|42;Ale Asylum|35;Third Space Brewing|58|third space;Working Draft Beer Company|72|working draft;Karben4|85;Potosi Brewing Company|100|potosi"],
+["Name a Wisconsin state park","Devil's Lake|5|devils lake;Peninsula State Park|12|peninsula;Governor Dodge|25|governor dodge state park;Mirror Lake|30|mirror lake state park;High Cliff|35|high cliff state park;Kohler-Andrae|45|kohler andrae;Rib Mountain|58|rib mountain state park;Interstate State Park|60|interstate;Copper Falls|70|copper falls state park;Wyalusing|85|wyalusing state park;Big Bay State Park|100|big bay"],
+["Name a Wisconsin lake","Lake Michigan|5|michigan;Lake Superior|10|superior;Lake Mendota|12|mendota;Lake Monona|15|monona;Lake Winnebago|22|winnebago;Lake Geneva|25|geneva;Lake Delton|35|delton;Lake Wingra|45|wingra;Pewaukee Lake|55|pewaukee;Lake Kegonsa|70|kegonsa;Lake Waubesa|85|waubesa;Lake Nebagamon|100|nebagamon"],
+["Name a Wisconsin professional sports team","Green Bay Packers|5|packers;Milwaukee Bucks|8|bucks;Milwaukee Brewers|9|brewers;Milwaukee Admirals|35|admirals;Wisconsin Herd|55|herd;Madison Mallards|60|mallards;Wisconsin Timber Rattlers|65|timber rattlers;Green Bay Rockers|80|rockers;Forward Madison FC|85|forward madison;Lakeshore Chinooks|100|chinooks"],
+["Name a Wisconsin landmark","Wisconsin State Capitol|5|capitol,state capitol;Lambeau Field|8|lambeau;House on the Rock|18;Taliesin|35;Milwaukee Art Museum|25;Cave of the Mounds|40;Holy Hill|45;Apostle Islands|50;The Dells|55|wisconsin dells;Pabst Mansion|70;Dr. Evermor's Forevertron|100|forevertron"],
+["Name a Wisconsin city on Lake Michigan","Milwaukee|5;Green Bay|15;Kenosha|20;Racine|25;Sheboygan|35;Manitowoc|45;Two Rivers|60;Port Washington|65;Sturgeon Bay|75;Algoma|85;Kewaunee|100"],
+["Name a Madison park","Vilas Park|5|vilas;Tenney Park|10|tenney;Warner Park|15|warner;James Madison Park|20|james madison;Brittingham Park|35|brittingham;Olin Park|40|olin;Elver Park|45|elver;Hoyt Park|60|hoyt;Olbrich Park|70|olbrich;Burrows Park|85|burrows;Demetral Park|100|demetral"],
+["Name a Big Ten school other than Wisconsin","Michigan|5|university of michigan;Ohio State|5|osu;Iowa|10;Minnesota|12;Michigan State|15|msu;Nebraska|20;Illinois|25;Northwestern|30;Indiana|35;Purdue|40;Penn State|45|pennsylvania state;Rutgers|55;Maryland|60;USC|65|southern california;UCLA|70;Oregon|75;Washington|85;Maryland|100|university of maryland"],
+["Name a Wisconsin river","Wisconsin River|5|wisconsin;Mississippi River|8|mississippi;Fox River|15|fox;Milwaukee River|20|milwaukee;St Croix River|25|st croix;Rock River|30|rock;Chippewa River|40|chippewa;Eau Claire River|55|eau claire;Wolf River|60|wolf;Kickapoo River|75|kickapoo;Namekagon River|85|namekagon;Pecatonica River|100|pecatonica"],
+["Name a Wisconsin food brand","Culver's|5|culvers;Johnsonville|10;Sargento|15;Klement's|22|klements;Usinger's|30|usingers;Kemps|35;Penzeys Spices|45|penzeys;BelGioioso|55;Sprecher|65;Weyauwega Star Dairy|85|weyauwega;Nueske's|100|nueskes"],
+["Name a University of Wisconsin campus other than Madison","UW–Milwaukee|5|uwm,milwaukee;UW–La Crosse|10|uw lacrosse,la crosse;UW–Eau Claire|15|eau claire;UW–Whitewater|20|whitewater;UW–Oshkosh|25|oshkosh;UW–Stevens Point|30|stevens point;UW–Green Bay|35|green bay;UW–Stout|45|stout;UW–Platteville|55|platteville;UW–River Falls|65|river falls;UW–Superior|85|superior;UW–Parkside|100|parkside"]
+].map(([q,s])=>({q,a:s.split(';').map(x=>{const [n,p,al='']=x.split('|');return {n,p:snap(+p),raw:+p,k:[n,...al.split(',')].filter(Boolean).map(strip)}})}));
+const ALL=[...UW,...EXTRAS];
+const PACKS={
+  classic: {name:'UW–Madison classic', pool:UW},
+  mix: {name:'Random Wisconsin mix', pool:ALL},
+  madison: {name:'Madison & campus', pool:[UW[0],UW[1],UW[3],UW[4],EXTRAS[7],UW[5],EXTRAS[11]]},
+  food: {name:'Food & drink', pool:[UW[2],EXTRAS[0],EXTRAS[1],EXTRAS[10],UW[6],EXTRAS[5],EXTRAS[11]]},
+  sports: {name:'Badgers & sports', pool:[UW[5],EXTRAS[4],EXTRAS[8],UW[0],UW[4],EXTRAS[6],UW[1]]},
+  geography: {name:'Cities & nature', pool:[UW[6],EXTRAS[2],EXTRAS[3],EXTRAS[6],EXTRAS[9],UW[3],EXTRAS[7]]}
+};
+// Each prompt has exactly one 100-point answer, with stable scores.
+for(const r of ALL){const hundred=r.a.filter(a=>a.p===100);hundred.slice(1).forEach(a=>a.p=85);if(!hundred.length&&r.a.length){const rarest=[...r.a].sort((a,b)=>b.raw-a.raw)[0];rarest.p=100}}
+const TN=['Everybody’s answer','Familiar','Deep cut','Niche','One in a Badgerillion'];
+const TE=['🟡','🟠','🟢','🔵','🟣'];
+const tier=p=>[10,25,60,85,100].indexOf(p);
+const tc=p=>'var(--t'+tier(p)+')';
+const $=id=>document.getElementById(id);
+const show=id=>{['s0','s1','s2'].forEach(x=>$(x).classList.toggle('hide',x!==id));$('site').classList.toggle('hide',id!=='s0');window.scrollTo(0,0)};
+const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const find=(r,v)=>{const k=strip(v);if(!k)return null;for(const a of r.a)if(a.k.includes(k))return a;for(const a of r.a)if(a.k.some(x=>x.length>=6&&k.length>=5&&lev(x,k)<=(x.length>=11?2:1)))return a;return null};
+const T=25000;let RAW=[],last='classic',gid=0,i=0,score=0,log=[],t0=0,raf=0,locked=false,expired=false;
+function begin(k){gid++;last=k;RAW=shuffle(PACKS[k].pool).slice(0,7);i=0;score=0;log=[];show('s1');ask()}
+function ask(){locked=false;expired=false;$('n').textContent='Prompt '+(i+1)+' of '+RAW.length;$('sc').textContent=score+' pts';$('q').textContent=RAW[i].q;$('in').value='';$('in').disabled=false;$('ok').disabled=false;$('res').classList.add('hide');t0=performance.now();cancelAnimationFrame(raf);tick();$('in').focus()}
+function tick(){if(locked)return;const l=T-(performance.now()-t0);$('tb').style.width=Math.max(0,l/T*100)+'%';if(l<=0){expired=true;submit();return}raf=requestAnimationFrame(tick)}
+function submit(){if(locked)return;const r=RAW[i],v=$('in').value.trim();if(!v&&!expired)return;const m=find(r,v);if(!m&&!expired){$('res').classList.remove('hide');$('res').style.setProperty('--c','var(--line)');$('rt').textContent='Not on the list. Try another.';$('rr').textContent='You can keep guessing until time runs out.';$('nx').classList.add('hide');$('in').value='';$('in').focus();return}
+  locked=true;cancelAnimationFrame(raf);const p=m?m.p:0;score+=p;log.push({q:r.q,v,m,p});$('nx').classList.remove('hide');$('in').disabled=true;$('ok').disabled=true;$('sc').textContent=score+' pts';const best=[...r.a].sort((a,b)=>b.p-a.p)[0],res=$('res');res.style.setProperty('--c',m?tc(p):'var(--line)');$('rt').textContent=m?'+'+p+' '+m.n:(v?'No match':'Time ran out');$('rr').textContent=(m?TN[tier(p)]+'. ':'0 points. ')+(best?'Rarest listed answer: '+best.n+' ('+best.p+').':'');$('nx').textContent=i===RAW.length-1?'See results':'Next prompt';res.classList.remove('hide');$('nx').focus()
+}
+function more(ix){const d=document.createElement('details'),sm=document.createElement('summary'),box=document.createElement('div');sm.textContent='Show listed answers';d.append(sm,box);d.ontoggle=()=>{if(!d.open)return;box.textContent='';[...RAW[ix].a].sort((a,b)=>a.p-b.p).forEach(({n,p})=>{const row=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');row.className='al';a.textContent=n;b.textContent=p+' pts';row.append(a,b);box.append(row)})};return d}
+function finish(){show('s2');$('tot').textContent=score;$('of').textContent='points, out of 700 for a perfect dive';const ul=$('rc');ul.innerHTML='';log.forEach((l,ix)=>{const li=document.createElement('li');li.style.setProperty('--c',l.m?tc(l.p):'var(--line)');li.textContent=(l.v||'No answer')+' · '+l.p+' pts';const s=document.createElement('small');s.textContent=l.q;li.append(s,more(ix));ul.append(li)})}
+Object.entries(PACKS).forEach(([k,p])=>{const b=document.createElement('button');b.textContent=p.name;b.className=['classic','mix'].includes(k)?'':'alt';b.onclick=()=>begin(k);$('packs').append(b)});
+$('ag').onclick=()=>begin(last);const home=()=>{gid++;cancelAnimationFrame(raf);locked=true;show('s0')};$('hm').onclick=home;$('hm2').onclick=home;document.querySelectorAll('header.site a').forEach(a=>a.addEventListener('click',()=>{if($('s0').classList.contains('hide'))home()}));$('ok').onclick=submit;$('in').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});$('nx').onclick=()=>{if(i===RAW.length-1)finish();else{i++;ask()}};
+$('sh').onclick=async()=>{const t='Badgerillion: '+score+'/700 pts\n'+log.map(l=>l.m?TE[tier(l.p)]:'⬛').join('');try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied.'}catch(e){$('cp').textContent=t}};
+</script>
+</body>
+</html>
