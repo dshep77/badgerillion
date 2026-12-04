@@ -147,7 +147,7 @@ const TN=["Everybody’s answer","Familiar","Deep cut","Niche","One in a Badgeri
 const $=id=>document.getElementById(id),show=id=>{["s0","s1","s2"].forEach(x=>$(x).classList.toggle("hide",x!=id));$("site").classList.toggle("hide",id!="s0");window.scrollTo(0,0)};
 // Replace this URL with YOUR deployed Cloudflare Worker URL (no trailing slash).
 // Never put an OpenAI API key into this HTML file.
-const API_URL="https://badgerillion-judge.shephdra000.workers.dev/";
+const API_URL="https://badgerillion-judge.shephdra000.workers.dev";
 const T=25000;let i=0,score=0,log=[],t0=0,raf=0,locked=false,busy=false,expired=false,gid=0,last="classic",RAW=UW;
 const answerCache=new Map();
 function begin(k){gid++;RAW=k==="classic"?UW:pick(k);i=0;score=0;log=[];last=k;ask();show("s1")}
